@@ -1,0 +1,9 @@
+[[panes]]
+id = "daily"
+placement = "split"
+command = ["node", "lib/pane-daily.mjs"]
+
+[[actions]]
+title = "Daily Note"
+command = "daily"
+keybinding = "Ctrl-g Ctrl-d"

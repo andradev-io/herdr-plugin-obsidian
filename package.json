@@ -1,0 +1,11 @@
+{
+  "name": "herdr-plugin-obsidian",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "herdr-plugin-obsidian": "./bin/herdr-plugin-obsidian"
+  },
+  "scripts": {
+    "start": "node bin/herdr-plugin-obsidian"
+  }
+}
