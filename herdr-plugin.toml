@@ -1,31 +1,33 @@
 id = "andradev-io.obsidian"
 name = "Obsidian"
 version = "0.1.0"
-description = "Search, open and create Obsidian notes from herdr."
+min_herdr_version = "0.7.0"
+description = "Search, open, create and daily-note Obsidian vaults from herdr."
 author = "Vinicius Andrade"
-entrypoint = "bin/herdr-plugin-obsidian"
+platforms = ["linux", "macos", "windows"]
 
 [[actions]]
+id = "search"
 title = "Search Notes"
-command = "search"
-keybinding = "Ctrl+Shift+F"
+command = ["node", "bin/herdr-plugin-obsidian", "search"]
 
 [[actions]]
+id = "open"
 title = "Open Note"
-command = "open"
-keybinding = "Ctrl+O"
+command = ["node", "bin/herdr-plugin-obsidian", "open"]
 
 [[actions]]
+id = "create"
 title = "Create Note"
-command = "create"
-keybinding = "Ctrl+N"
+command = ["node", "bin/herdr-plugin-obsidian", "create"]
+
+[[actions]]
+id = "daily"
+title = "Daily Note"
+command = ["node", "bin/herdr-plugin-obsidian", "daily"]
 
 [[panes]]
 id = "daily"
-placement = "split"
-command = ["node", "lib/pane-daily.mjs"]
-
-[[actions]]
 title = "Daily Note"
-command = "daily"
-keybinding = "Ctrl-g Ctrl-d"
+placement = "overlay"
+command = ["node", "lib/pane-daily.mjs"]

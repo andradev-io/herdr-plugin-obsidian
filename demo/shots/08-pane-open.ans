@@ -1,0 +1,32 @@
+root@73010b7222bc:/plugin# herdr plugin pane open --plugin andradev-io.obsidian --entrypoint daily
+{"id":"cli:plugin","result":{"plugin_pane":{"entrypoint":"daily","pane":{"agent_status":"unknown","cwd":"/plugin","focus
+ed":true,"foreground_cwd":"/plugin","label":"Daily Note","pane_id":"w1:p2","revision":0,"scroll":{"max_offset_from_botto
+m":0,"offset_from_bottom":0,"viewport_rows":29},"tab_id":"w1:t1","terminal_id":"term_661fd338201b22","workspace_id":"w1"
+},"plugin_id":"andradev-io.obsidian"},"type":"plugin_pane_opened"}}
+root@73010b7222bc:/plugin#
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

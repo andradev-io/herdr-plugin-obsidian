@@ -24,13 +24,17 @@ herdr-plugin-obsidian create "Meeting Notes"
 
 ## Keybindings
 
-Declared in `herdr-plugin.toml`:
+Keybindings are host config, not manifest: bind a plugin action in your herdr config:
 
-| Action | Keybinding |
-| --- | --- |
-| Search Notes | `Ctrl+Shift+F` |
-| Open Note | `Ctrl+O` |
-| Create Note | `Ctrl+N` |
+```toml
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "andradev-io.obsidian.search"
+description = "search notes"
+```
+
+Replace `search` with `open`, `create` or `daily` (qualified ids are `andradev-io.obsidian.<action>`).
 
 ## Vault resolution
 
