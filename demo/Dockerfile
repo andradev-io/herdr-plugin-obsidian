@@ -24,4 +24,8 @@ RUN /plugin/demo/seed-vault.sh /vault
 ENV OBSIDIAN_VAULT_PATH=/vault
 ENV TERM=xterm-256color
 
+# pre-register the plugin so interactive containers work out of the box
+# (herdr plugin link works with no server running)
+RUN herdr plugin link /plugin
+
 CMD ["/plugin/demo/capture.sh"]
