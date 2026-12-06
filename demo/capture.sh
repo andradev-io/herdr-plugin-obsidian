@@ -50,13 +50,24 @@ runcap "node /plugin/bin/herdr-plugin-obsidian create 'Meeting Notes'" 2 05-crea
 : > "$OUT/action-daily.log"
 runcap "herdr plugin action invoke andradev-io.obsidian.daily 2>$OUT/action-daily.log" 3 06-daily-action
 
-# --- scene 7: daily pane opened inside herdr's UI
+# --- scene 7: notes browser pane (list + live preview) inside herdr's UI
+tmux send-keys -t demo:cli "clear" Enter
+sleep 0.4
+tmux send-keys -t demo:cli "herdr plugin pane open --plugin andradev-io.obsidian --entrypoint notes" Enter
+sleep 3
+tmux send-keys -t demo:tui Down Down
+sleep 1
+scene demo:tui 07-notes-browser
+tmux send-keys -t demo:tui "q"
+sleep 1
+
+# --- scene 8: daily pane opened inside herdr's UI
 tmux send-keys -t demo:cli "clear" Enter
 sleep 0.4
 tmux send-keys -t demo:cli "herdr plugin pane open --plugin andradev-io.obsidian --entrypoint daily" Enter
 sleep 3
-scene demo:tui 07-daily-pane
-scene demo:cli 08-pane-open
+scene demo:tui 08-daily-pane
+scene demo:cli 09-pane-open
 
 echo "captures written to $OUT"
 ls -la "$OUT"

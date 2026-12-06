@@ -1,11 +1,11 @@
-root@73010b7222bc:/plugin# node /plugin/bin/herdr-plugin-obsidian create 'Meeting Notes'
+root@bab89561344f:/plugin# node /plugin/bin/herdr-plugin-obsidian create 'Meeting Notes'
 obsidian not running; created /vault/Meeting Notes.md and opening with cat
 ---
 title: "Meeting Notes"
 created: 2026-12-06
 ---
 
-root@73010b7222bc:/plugin#
+root@bab89561344f:/plugin#
 
 
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>herdr-plugin-obsidian</title>
-<meta name="description" content="Search, open, create and daily-note Obsidian vaults from inside the herdr terminal.">
+<meta name="description" content="Browse, search, write and preview Obsidian notes from inside the herdr terminal.">
 <style>
 :root {
   --bg: #0d0d12;
@@ -201,17 +201,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <p class="eyebrow">herdr plugin · v0.1</p>
     <h1>Your Obsidian vault, <em>one keystroke away</em> in the terminal.</h1>
-    <p class="sub">Search, open, create and daily-note from inside <a href="https://herdr.dev/tui/">herdr</a>.
-    Wraps the official <code>obsidian</code> CLI when the app is running — and falls back to plain
-    markdown I/O when it isn't.</p>
+    <p class="sub">Browse, search, write and preview your notes from inside <a href="https://herdr.dev/tui/">herdr</a> — a notes
+    browser with rendered markdown, daily notes, and the official <code>obsidian</code> CLI when the app is
+    running (plain markdown I/O when it isn't).</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#install">Install the plugin</a>
       <a class="btn btn-ghost" href="https://github.com/andradev-io/herdr-plugin-obsidian">View on GitHub</a>
     </div>
 
     <figure class="term">
-      <div class="term-bar"><i></i><i></i><i></i><b>herdr — terminal workspaces</b></div>
-      <img src="screenshots/03-herdr-tui.png" alt="herdr TUI running with the obsidian plugin linked" loading="eager">
+      <div class="term-bar"><i></i><i></i><i></i><b>herdr — obsidian notes browser</b></div>
+      <img src="screenshots/07-notes-browser.png" alt="the notes browser pane: note list plus rendered markdown preview inside herdr" loading="eager">
     </figure>
   </div>
 </header>
@@ -234,9 +234,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         it straight from the repo.</p>
       </div>
       <div class="card">
-        <h3>Daily-note pane</h3>
-        <p>One action opens today's note, creating it from a template (frontmatter, tasks, notes
-        sections) when it doesn't exist — rendered in a managed herdr pane.</p>
+        <h3>Notes browser — Obsidian in the terminal</h3>
+        <p>A full pane with the note list on the left and rendered markdown on the right. Filter with
+        <code>/</code>, jump with arrows, edit in <code>$EDITOR</code> — the preview refreshes live as the
+        file changes on disk.</p>
       </div>
       <div class="card">
         <h3>Sensible vault resolution</h3>
@@ -279,11 +280,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <figcaption><b>daily</b> — invoked through herdr's action API.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="screenshots/07-daily-pane.png" alt="the daily note pane opened inside herdr" loading="lazy">
-        <figcaption><b>Panes</b> — the daily note pane lives inside herdr's UI.</figcaption>
+        <img src="screenshots/07-notes-browser.png" alt="the notes browser pane: note list on the left, rendered markdown preview on the right" loading="lazy">
+        <figcaption><b>Notes browser</b> — list left, rendered markdown right, live refresh.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="screenshots/08-pane-open.png" alt="herdr plugin pane open returning the pane handle" loading="lazy">
+        <img src="screenshots/08-daily-pane.png" alt="the daily note pane opened inside herdr" loading="lazy">
+        <figcaption><b>Daily pane</b> — today's note opened inside herdr's UI.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/09-pane-open.png" alt="herdr plugin pane open returning the pane handle" loading="lazy">
         <figcaption><b>Wired in</b> — pane open returns a real herdr pane handle.</figcaption>
       </figure>
     </div>

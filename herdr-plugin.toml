@@ -31,3 +31,9 @@ id = "daily"
 title = "Daily Note"
 placement = "overlay"
 command = ["node", "lib/pane-daily.mjs"]
+
+[[panes]]
+id = "notes"
+title = "Notes"
+placement = "overlay"
+command = ["node", "lib/pane-browser.mjs"]

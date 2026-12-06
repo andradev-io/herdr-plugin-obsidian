@@ -1,7 +1,7 @@
-root@73010b7222bc:/plugin# node /plugin/bin/herdr-plugin-obsidian search gateway
+root@bab89561344f:/plugin# node /plugin/bin/herdr-plugin-obsidian search gateway
 obsidian not running; searching files in /vault
 /vault/deployment-checklist.md:- [ ] smoke test the gateway
-root@73010b7222bc:/plugin#
+root@bab89561344f:/plugin#
 
 
 

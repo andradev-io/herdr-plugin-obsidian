@@ -55,3 +55,26 @@ The `daily` action opens today's daily note in Obsidian, creating it from a temp
 - **Path format:** `<vault>/Daily/<YYYY>/<YYYY-MM-DD>.md` by default. Override with the `OBSIDIAN_DAILY_FORMAT` environment variable (supports `YYYY`, `MM`, `DD`, and `YYYY-MM-DD` tokens).
 - **Template:** New notes receive YAML frontmatter (`date`, `tags: [daily]`), a heading, and empty Tasks and Notes sections.
 - **Vault resolution failure:** Exits with code 2 and a diagnostic message, matching the plugin-wide convention.
+
+## Notes browser
+
+The `notes` pane is a mini-Obsidian inside herdr: note list on the left, rendered
+markdown preview on the right.
+
+```bash
+herdr plugin pane open --plugin andradev-io.obsidian --entrypoint notes
+```
+
+| Key | Action |
+| --- | --- |
+| `↑`/`↓` or `j`/`k` | move through the list |
+| `/` | filter notes by name |
+| `e` / `Enter` | edit the selected note in `$EDITOR` |
+| `r` | rescan the vault |
+| `q` / `Esc` | close the pane |
+
+The preview re-renders when a file changes on disk (polled every 1.5 s), so edits
+show up without leaving the pane. Rendering uses a zero-dependency ANSI markdown
+renderer (`lib/md.mjs`): headings, lists, tasks, code, links, wikilinks and quotes.
+Daily notes live at `<vault>/Daily/<YYYY>/<YYYY-MM-DD>.md` (override with
+`OBSIDIAN_DAILY_FORMAT`).

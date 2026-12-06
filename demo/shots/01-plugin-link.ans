@@ -1,14 +1,14 @@
-root@73010b7222bc:/plugin# herdr plugin link /plugin
+root@bab89561344f:/plugin# herdr plugin link /plugin
 {"id":"cli:plugin","result":{"plugin":{"actions":[{"command":["node","bin/herdr-plugin-obsidian","create"],"id":"create"
 ,"title":"Create Note"},{"command":["node","bin/herdr-plugin-obsidian","daily"],"id":"daily","title":"Daily Note"},{"com
 mand":["node","bin/herdr-plugin-obsidian","open"],"id":"open","title":"Open Note"},{"command":["node","bin/herdr-plugin-
 obsidian","search"],"id":"search","title":"Search Notes"}],"description":"Search, open, create and daily-note Obsidian v
 aults from herdr.","enabled":true,"manifest_path":"/plugin/herdr-plugin.toml","min_herdr_version":"0.7.0","name":"Obsidi
-an","panes":[{"command":["node","lib/pane-daily.mjs"],"id":"daily","placement":"overlay","title":"Daily Note"}],"platfor
-ms":["linux","macos","windows"],"plugin_id":"andradev-io.obsidian","plugin_root":"/plugin","source":{"kind":"local"},"ve
-rsion":"0.1.0"},"type":"plugin_linked"}}
-root@73010b7222bc:/plugin#
-
+an","panes":[{"command":["node","lib/pane-daily.mjs"],"id":"daily","placement":"overlay","title":"Daily Note"},{"command
+":["node","lib/pane-browser.mjs"],"id":"notes","placement":"overlay","title":"Notes"}],"platforms":["linux","macos","win
+dows"],"plugin_id":"andradev-io.obsidian","plugin_root":"/plugin","source":{"kind":"local"},"version":"0.1.0"},"type":"p
+lugin_linked"}}
+root@bab89561344f:/plugin#
 
 
 
