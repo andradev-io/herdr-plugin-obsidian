@@ -1,8 +1,8 @@
-root@bab89561344f:/plugin# herdr plugin list
+root@003eba1499d3:/plugin# herdr plugin list
 1 plugin installed:
 - andradev-io.obsidian (Obsidian) enabled [local:/plugin]
   config: /root/.config/herdr/plugins/config/andradev-io.obsidian
-root@bab89561344f:/plugin#
+root@003eba1499d3:/plugin#
 
 
 

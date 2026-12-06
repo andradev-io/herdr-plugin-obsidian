@@ -58,16 +58,34 @@ sleep 3
 tmux send-keys -t demo:tui Down Down
 sleep 1
 scene demo:tui 07-notes-browser
-tmux send-keys -t demo:tui "q"
-sleep 1
 
-# --- scene 8: daily pane opened inside herdr's UI
+# --- scene 8: split editor (raw markdown left, rendered preview right)
+# driven standalone in its own window so keystrokes reach the TUI directly
+tmux new-window -t demo -n notes
+sleep 1
+tmux send-keys -t demo:notes "node /plugin/lib/pane-browser.mjs" Enter
+sleep 2
+tmux send-keys -t demo:notes "n"
+sleep 0.8
+tmux send-keys -t demo:notes "## Shipping notes"
+tmux send-keys -t demo:notes Enter
+sleep 0.3
+tmux send-keys -t demo:notes "The preview re-renders on **every** keystroke."
+tmux send-keys -t demo:notes Enter
+sleep 0.3
+tmux send-keys -t demo:notes "Wikilinks like [[deployment-checklist]] work too."
+sleep 1
+scene demo:notes 08-editor
+tmux send-keys -t demo:notes Escape
+sleep 1
+tmux send-keys -t demo:notes "q"
+sleep 1
+tmux kill-window -t demo:notes 2>/dev/null || true
+
+# --- scene 9: daily pane opened inside herdr's UI
 tmux send-keys -t demo:cli "clear" Enter
 sleep 0.4
 tmux send-keys -t demo:cli "herdr plugin pane open --plugin andradev-io.obsidian --entrypoint daily" Enter
 sleep 3
-scene demo:tui 08-daily-pane
-scene demo:cli 09-pane-open
-
-echo "captures written to $OUT"
-ls -la "$OUT"
+scene demo:tui 09-daily-pane
+scene demo:cli 10-pane-open

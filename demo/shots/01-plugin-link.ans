@@ -1,4 +1,4 @@
-root@bab89561344f:/plugin# herdr plugin link /plugin
+root@003eba1499d3:/plugin# herdr plugin link /plugin
 {"id":"cli:plugin","result":{"plugin":{"actions":[{"command":["node","bin/herdr-plugin-obsidian","create"],"id":"create"
 ,"title":"Create Note"},{"command":["node","bin/herdr-plugin-obsidian","daily"],"id":"daily","title":"Daily Note"},{"com
 mand":["node","bin/herdr-plugin-obsidian","open"],"id":"open","title":"Open Note"},{"command":["node","bin/herdr-plugin-
@@ -8,7 +8,7 @@ an","panes":[{"command":["node","lib/pane-daily.mjs"],"id":"daily","placement":"
 ":["node","lib/pane-browser.mjs"],"id":"notes","placement":"overlay","title":"Notes"}],"platforms":["linux","macos","win
 dows"],"plugin_id":"andradev-io.obsidian","plugin_root":"/plugin","source":{"kind":"local"},"version":"0.1.0"},"type":"p
 lugin_linked"}}
-root@bab89561344f:/plugin#
+root@003eba1499d3:/plugin#
 
 
 

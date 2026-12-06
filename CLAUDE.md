@@ -68,11 +68,14 @@ shellcheck scripts/*.sh   # Bash
 
 If the commands diverge from these, update this section — the next instance will trust what's here.
 
-## What to add next
+## Current layout (v0.1, implemented)
 
-The repo currently has only `.git/`. First commits should establish:
-1. `herdr-plugin.toml` with entrypoint and runtime requirements
-2. The entrypoint script/binary
-3. A README that names the plugin, shows install (`herdr plugin install andradev-io/herdr-plugin-obsidian`), and lists the keybindings it registers
-
-Do not scaffold a large project before deciding the language. A 50-line Bash plugin with a working manifest beats a half-finished Go binary every time.
+- `herdr-plugin.toml` — manifest: 4 actions (search/open/create/daily) + 2 panes (notes, daily). Actions are argv arrays; `min_herdr_version = "0.7.0"` is required by herdr.
+- `bin/herdr-plugin-obsidian` — Node ESM CLI entrypoint dispatching the 4 commands.
+- `lib/vault.mjs` — vault resolution (env → herdr config → `.obsidian/` scan); exit 2 when unresolvable.
+- `lib/adapter.mjs` — obsidian CLI wrapper with `$EDITOR`/`rg` fallbacks when the app is closed.
+- `lib/commands/*.mjs` — search, open, create (exit 3 when the note exists), daily.
+- `lib/md.mjs` + `lib/pane-browser.mjs` — notes browser pane: note list left, rendered markdown right; `i` opens a split editor (raw left, live preview right), `n` creates a note, `e` hands off to `$EDITOR`.
+- `lib/pane-daily.mjs` — daily note status pane.
+- `demo/` — Docker demo: the Dockerfile bakes herdr + plugin + a seeded vault; `capture.sh` drives scenes over tmux; `render-png.py` turns ANSI captures into PNGs in `demo/shots/`.
+- `site/` — GitHub Pages site (deployed from `site/` by `.github/workflows/deploy-pages.yml`; needs the repo to be public on the current plan).

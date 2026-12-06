@@ -69,12 +69,15 @@ herdr plugin pane open --plugin andradev-io.obsidian --entrypoint notes
 | --- | --- |
 | `↑`/`↓` or `j`/`k` | move through the list |
 | `/` | filter notes by name |
-| `e` / `Enter` | edit the selected note in `$EDITOR` |
+| `i` / `Enter` | write mode: split editor (raw markdown left, preview right) |
+| `n` | create a note (the active filter becomes the name) |
+| `e` | edit the selected note in `$EDITOR` |
 | `r` | rescan the vault |
-| `q` / `Esc` | close the pane |
+| `q` / `Esc` | close the pane (in write mode, `Esc` saves and returns to the list) |
 
-The preview re-renders when a file changes on disk (polled every 1.5 s), so edits
-show up without leaving the pane. Rendering uses a zero-dependency ANSI markdown
-renderer (`lib/md.mjs`): headings, lists, tasks, code, links, wikilinks and quotes.
-Daily notes live at `<vault>/Daily/<YYYY>/<YYYY-MM-DD>.md` (override with
-`OBSIDIAN_DAILY_FORMAT`).
+In write mode the preview re-renders on every keystroke; `Ctrl+s` saves, `Esc`
+saves and returns to the list. Outside write mode the preview re-renders when a
+file changes on disk (polled every 1.5 s). Rendering uses a zero-dependency ANSI
+markdown renderer (`lib/md.mjs`): headings, lists, tasks, code, links, wikilinks
+and quotes. Daily notes live at `<vault>/Daily/<YYYY>/<YYYY-MM-DD>.md` (override
+with `OBSIDIAN_DAILY_FORMAT`).

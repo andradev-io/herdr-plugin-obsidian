@@ -236,8 +236,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="card">
         <h3>Notes browser — Obsidian in the terminal</h3>
         <p>A full pane with the note list on the left and rendered markdown on the right. Filter with
-        <code>/</code>, jump with arrows, edit in <code>$EDITOR</code> — the preview refreshes live as the
-        file changes on disk.</p>
+        <code>/</code>, jump with arrows, press <code>i</code> for a split editor — raw markdown left,
+        rendered preview right, re-rendered on every keystroke. <code>e</code> still hands off to
+        <code>$EDITOR</code>, and external edits show up live.</p>
       </div>
       <div class="card">
         <h3>Sensible vault resolution</h3>
@@ -284,11 +285,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <figcaption><b>Notes browser</b> — list left, rendered markdown right, live refresh.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="screenshots/08-daily-pane.png" alt="the daily note pane opened inside herdr" loading="lazy">
+        <img src="screenshots/08-editor.png" alt="split editor: raw markdown left, rendered preview right" loading="lazy">
+        <figcaption><b>Write mode</b> — split editor: raw markdown left, preview re-rendered on every keystroke.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/09-daily-pane.png" alt="the daily note pane opened inside herdr" loading="lazy">
         <figcaption><b>Daily pane</b> — today's note opened inside herdr's UI.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="screenshots/09-pane-open.png" alt="herdr plugin pane open returning the pane handle" loading="lazy">
+        <img src="screenshots/10-pane-open.png" alt="herdr plugin pane open returning the pane handle" loading="lazy">
         <figcaption><b>Wired in</b> — pane open returns a real herdr pane handle.</figcaption>
       </figure>
     </div>
