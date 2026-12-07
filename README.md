@@ -78,9 +78,12 @@ herdr plugin pane open --plugin andradev-io.obsidian --entrypoint notes
 | `r` | rescan the vault |
 | `q` / `Esc` | close the pane (in write mode, `Esc` saves and returns to the list) |
 
-In write mode the preview re-renders on every keystroke; `Ctrl+s` saves, `Esc`
-saves and returns to the list. Outside write mode the preview re-renders when a
-file changes on disk (polled every 1.5 s). Rendering uses a zero-dependency ANSI
+Write mode is modal, vim-style: it opens in **insert** — type away, the preview
+re-renders on every keystroke. `Esc` switches to **normal** mode, where `u`
+undoes, `Ctrl+r` or `U` redoes, `i`/`a`/`A`/`I`/`o`/`O` go back to insert, `x`
+deletes a character, `D` clears to end of line, `h j k l 0 $` move, and a second
+`Esc` saves and returns to the list. `Ctrl+s` saves at any time. Outside write
+mode the preview re-renders when a file changes on disk (polled every 1.5 s). Rendering uses a zero-dependency ANSI
 markdown renderer (`lib/md.mjs`): headings, lists, tasks, code, links, wikilinks
 and quotes. Daily notes live at `<vault>/Daily/<YYYY>/<YYYY-MM-DD>.md` (override
 with `OBSIDIAN_DAILY_FORMAT`).
