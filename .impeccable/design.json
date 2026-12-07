@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T06:00:00Z",
+  "title": "Design System: herdr-plugin-obsidian site",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Terminal Violet", "canonical": "#9d7cff", "tonalRamp": ["#1a1230", "#2b1d55", "#452a8f", "#6a48c4", "#9d7cff", "#b49aff", "#d3c2ff", "#efe6ff"] },
+      "bg": { "role": "neutral", "displayName": "Void", "canonical": "#0d0d12", "tonalRamp": ["#050508", "#0a0a0f", "#0d0d12", "#14141b", "#1a1a23", "#262633", "#3a3a4a", "#55556a"] },
+      "text": { "role": "neutral", "displayName": "Body Text", "canonical": "#d4d4dc", "tonalRamp": ["#0d0d12", "#3a3a44", "#5f5f6a", "#8f8f9d", "#b0b0bc", "#d4d4dc", "#e8e8ee", "#f7f7fa"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only; accent em spans mark the pitch phrase." },
+      "label": { "displayName": "Label", "purpose": "Footer meta. Do not use as kicker above headings." }
+    },
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default easing for link/button color transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Violet fill, dark text; the install CTA.",
+      "html": "<button class=\"ds-btn-primary\">Install the plugin</button>",
+      "css": ".ds-btn-primary { background: #9d7cff; color: #0d0d12; padding: 11px 22px; border-radius: 8px; border: 1px solid #9d7cff; font: 600 14px/1.65 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; cursor: pointer; transition: background 0.18s cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: #b49aff; border-color: #b49aff; } .ds-btn-primary:focus-visible { outline: 2px solid #d3c2ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action next to the primary CTA.",
+      "html": "<button class=\"ds-btn-ghost\">View on GitHub</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #d4d4dc; padding: 11px 22px; border-radius: 8px; border: 1px solid #262633; font: 600 14px/1.65 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; cursor: pointer; transition: border-color 0.18s cubic-bezier(0.22,1,0.36,1), color 0.18s cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { border-color: #9d7cff; color: #9d7cff; } .ds-btn-ghost:focus-visible { outline: 2px solid #d3c2ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat surface card with violet marker heading.",
+      "html": "<div class=\"ds-card\"><h3>Zero-build install</h3><p>Plain Node.js ESM, no dependencies, no compile step.</p></div>",
+      "css": ".ds-card { background: #14141b; border: 1px solid #262633; border-radius: 10px; padding: 24px; } .ds-card h3 { margin: 0 0 8px; color: #d4d4dc; font: 700 15px/1.4 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; } .ds-card h3::before { content: '\\25B8 '; color: #9d7cff; } .ds-card p { margin: 0; color: #8f8f9d; font: 400 13.5px/1.6 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; }"
+    },
+    {
+      "name": "Terminal Frame",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature screenshot chrome: traffic-light title bar over a recessed black body.",
+      "html": "<figure class=\"ds-term\"><div class=\"ds-term-bar\"><i></i><i></i><i></i><b>herdr — obsidian notes browser</b></div><img src=\"\" alt=\"terminal screenshot\" /></figure>",
+      "css": ".ds-term { margin: 0; background: #0a0a0f; border: 1px solid #262633; border-radius: 10px; overflow: hidden; } .ds-term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #14141b; border-bottom: 1px solid #262633; } .ds-term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #262633; } .ds-term-bar i:first-child { background: #ff5f57; } .ds-term-bar i:nth-child(2) { background: #febc2e; } .ds-term-bar i:nth-child(3) { background: #28c840; } .ds-term-bar b { margin-left: 8px; color: #8f8f9d; font: 500 11px/1.4 ui-monospace, Menlo, Consolas, monospace; } .ds-term img { display: block; width: 100%; height: auto; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Recessed install command block; muted comments, violet command token.",
+      "html": "<pre class=\"ds-code\"><span class=\"c\"># from GitHub</span>\n<span class=\"p\">herdr</span> plugin install andradev-io/herdr-plugin-obsidian</pre>",
+      "css": ".ds-code { margin: 0; background: #0a0a0f; border: 1px solid #262633; border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 400 13px/1.7 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; color: #d4d4dc; } .ds-code .c { color: #8f8f9d; } .ds-code .p { color: #9d7cff; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "card",
+      "description": "Sticky translucent bar; violet brand word, muted links that brighten on hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"brand\" href=\"#\">herdr-plugin-<span>obsidian</span></a><div class=\"links\"><a href=\"#features\">Features</a><a href=\"#install\">Install</a><a href=\"#\">GitHub</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: rgba(13, 13, 18, 0.85); backdrop-filter: blur(8px); border-bottom: 1px solid #262633; font: 400 13px/1.65 ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; } .ds-nav .brand { font-weight: 700; color: #d4d4dc; text-decoration: none; } .ds-nav .brand span { color: #9d7cff; } .ds-nav .links { margin-left: auto; display: flex; gap: 22px; } .ds-nav .links a { color: #8f8f9d; text-decoration: none; } .ds-nav .links a:hover { color: #d4d4dc; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The terminal is the brand.",
+    "overview": "The page is an extension of the product it sells: a TUI plugin. It is dark-first, monospace throughout, and flat — elevation comes from border contrast and surface steps, never shadows. The single purple accent marks everything interactive or primary, and screenshot frames imitate terminal windows so real captures sit in native-looking chrome.",
+    "keyCharacteristics": [
+      "Monospace is semantic, not costume.",
+      "Flat surfaces, 1px hairline borders, two surface steps above the page background.",
+      "One violet accent, used sparingly.",
+      "Generous vertical rhythm: 72px section padding."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "The violet accent appears only on interactive elements and the few words that carry the pitch.", "section": "colors" },
+      { "name": "The Weight-Only Rule", "body": "Hierarchy comes from weight and size steps alone.", "section": "typography" },
+      { "name": "The Flat Rule", "body": "If a design needs a shadow to read, the border contrast is wrong. Fix the border.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every screenshot inside a terminal frame with traffic-light dots.",
+      "Do use the accent only on interactive elements and pitch words.",
+      "Do let weight and size carry hierarchy."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, or glass effects beyond the nav's functional backdrop blur.",
+      "Don't introduce kickers/eyebrows above headings.",
+      "Don't add a second accent color or a light theme.",
+      "Don't fabricate imagery: every screenshot must come from demo/capture.sh runs."
+    ]
+  }
+}

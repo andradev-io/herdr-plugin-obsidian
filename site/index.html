@@ -16,6 +16,7 @@
   --accent: #9d7cff;
   --accent-soft: rgba(157, 124, 255, 0.12);
   --mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -27,8 +28,19 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent); text-decoration: none; transition: color 0.15s var(--ease); }
 a:hover { text-decoration: underline; }
+::selection { background: rgba(157, 124, 255, 0.35); color: #f2f0ff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+* { scrollbar-width: thin; scrollbar-color: #3a3a4a transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #3a3a4a; border-radius: 5px; }
+*::-webkit-scrollbar-thumb:hover { background: #4a4a5c; }
+*::-webkit-scrollbar-track { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
 
 /* nav */
 nav {
@@ -48,10 +60,6 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
 /* layout */
 .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 section { padding: 72px 0; }
-.eyebrow {
-  color: var(--accent); font-size: 12px; letter-spacing: 0.14em;
-  text-transform: uppercase; margin-bottom: 14px;
-}
 h1 {
   font-size: clamp(30px, 5vw, 46px);
   line-height: 1.15;
@@ -66,6 +74,7 @@ h2 {
   margin-bottom: 12px;
 }
 h2 em, h1 em { font-style: normal; color: var(--accent); }
+.gap { margin-top: 56px; }
 .sub { color: var(--muted); max-width: 640px; }
 
 /* hero */
@@ -75,6 +84,7 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
   display: inline-block; padding: 11px 22px;
   border-radius: 8px; font-size: 14px; font-weight: 600;
   border: 1px solid var(--border);
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
 }
 .btn:hover { text-decoration: none; }
 .btn-primary { background: var(--accent); color: #0d0d12; border-color: var(--accent); }
@@ -103,7 +113,7 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 .term-bar b {
   margin-left: 8px; color: var(--muted); font-size: 11px; font-weight: 500;
 }
-.term img { display: block; width: 100%; height: auto; }
+.term img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 640; }
 
 /* features */
 .grid-2 {
@@ -131,7 +141,7 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
   border-radius: 10px;
   overflow: hidden;
 }
-.shot img { display: block; width: 100%; height: auto; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 640; }
 .shot figcaption {
   padding: 12px 16px;
   font-size: 12.5px; color: var(--muted);
@@ -199,7 +209,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">herdr plugin · v0.1</p>
     <h1>Your Obsidian vault, <em>one keystroke away</em> in the terminal.</h1>
     <p class="sub">Browse, search, write and preview your notes from inside <a href="https://herdr.dev/tui/">herdr</a> — a notes
     browser with rendered markdown, daily notes, and the official <code>obsidian</code> CLI when the app is
@@ -218,7 +227,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <section id="features">
   <div class="wrap">
-    <p class="eyebrow">Why it exists</p>
     <h2>Notes without <em>leaving the flow</em></h2>
     <p class="sub">Agents run in herdr panes; project notes live in Obsidian. This plugin closes the gap
     without opening a second app.</p>
@@ -254,7 +262,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <section id="screenshots">
   <div class="wrap">
-    <p class="eyebrow">See it run</p>
     <h2>Captured in a <em>real container</em></h2>
     <p class="sub">Every shot below comes from an automated Docker run: Debian + herdr + the plugin,
     driven over tmux. Reproduce it with <code>demo/Dockerfile</code> in the repo.</p>
@@ -305,7 +312,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <section id="install">
   <div class="wrap">
-    <p class="eyebrow">Get started</p>
     <h2>Install in <em>one command</em></h2>
     <pre><span class="c"># from GitHub</span>
 <span class="p">herdr</span> plugin install andradev-io/herdr-plugin-obsidian
@@ -313,7 +319,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <span class="c"># or, while hacking on it locally</span>
 <span class="p">herdr</span> plugin link /path/to/herdr-plugin-obsidian</pre>
 
-    <h2 style="margin-top:56px">Bind <em>keys</em></h2>
+    <h2 class="gap">Bind <em>keys</em></h2>
     <p class="sub">Keybindings are host config, not manifest. Add entries to your herdr config:</p>
     <pre><span class="p">[[keys.command]]</span>
 key = "prefix+f"
@@ -321,7 +327,7 @@ type = "plugin_action"
 command = "andradev-io.obsidian.search"
 description = "search notes"</pre>
 
-    <h2 style="margin-top:56px">The <em>four</em> commands</h2>
+    <h2 class="gap">The <em>four</em> commands</h2>
     <table>
       <tr><th>Command</th><th>What it does</th></tr>
       <tr><td>search &lt;query&gt;</td><td>Full-text search via the obsidian CLI, ripgrep fallback over the vault</td></tr>
@@ -330,7 +336,7 @@ description = "search notes"</pre>
       <tr><td>daily</td><td>Open today's daily note, creating it from a template when missing</td></tr>
     </table>
 
-    <h2 style="margin-top:56px">Point it at a <em>vault</em></h2>
+    <h2 class="gap">Point it at a <em>vault</em></h2>
     <p class="sub">Resolution order: <code>OBSIDIAN_VAULT_PATH</code> → <code>herdr config set
     obsidian.vault &lt;path&gt;</code> → scan for <code>.obsidian/</code> under Documents, Notes, Obsidian or home.
     Daily notes land at <code>&lt;vault&gt;/Daily/&lt;YYYY&gt;/&lt;YYYY-MM-DD&gt;.md</code>
