@@ -67,9 +67,12 @@ herdr plugin pane open --plugin andradev-io.obsidian --entrypoint notes
 
 | Key | Action |
 | --- | --- |
-| `↑`/`↓` or `j`/`k` | move through the list |
+| `j`/`k` (or `↑`/`↓`) | move through the list |
+| `h` | back — clears the active filter |
+| `l` / `Enter` / `i` | open — write mode on the selected note |
+| `gg` / `G` | jump to top / bottom of the list |
+| `Ctrl+d` / `Ctrl+u` | half page down / up |
 | `/` | filter notes by name |
-| `i` / `Enter` | write mode: split editor (raw markdown left, preview right) |
 | `n` | create a note (the active filter becomes the name) |
 | `e` | edit the selected note in `$EDITOR` |
 | `r` | rescan the vault |
