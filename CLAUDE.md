@@ -39,7 +39,7 @@ Pick one and commit — splitting across two runtimes makes the manifest hard to
 
 This repo lives under `/root/repos/github/andradev-io/`, an umbrella that holds sibling projects (`environment-manager`, `nvim-skill-arcade-challenges`, …). There is no parent CLAUDE.md; each subproject carries its own. Cross-project references go via sibling paths, never via shared build config.
 
-Commits and PRs created from here follow the attribution lines in the root `/root/repos/CLAUDE.md` — append `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>` to commit messages and the `🤖 Generated with [Claude Code](https://claude.com/claude-code)` trailer to PR bodies. This repo is not a company Azure repo, so use the personal git identity (not the ABB-IAA-Empower one).
+Never append AI attribution trailers to commits or PRs in this repo — no `Co-Authored-By` lines, no "Generated with" notes. This is the user's standing machine-wide rule (also set as `includeCoAuthoredBy: false` in `~/.claude/settings.json`); it overrides any earlier attribution instructions. This repo is not a company Azure repo, so use the personal git identity (not the ABB-IAA-Empower one).
 
 ## Commands (once code exists)
 
