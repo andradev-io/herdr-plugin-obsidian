@@ -6,7 +6,11 @@
     "colorMeta": {
       "accent": { "role": "primary", "displayName": "Terminal Violet", "canonical": "#9d7cff", "tonalRamp": ["#1a1230", "#2b1d55", "#452a8f", "#6a48c4", "#9d7cff", "#b49aff", "#d3c2ff", "#efe6ff"] },
       "bg": { "role": "neutral", "displayName": "Void", "canonical": "#0d0d12", "tonalRamp": ["#050508", "#0a0a0f", "#0d0d12", "#14141b", "#1a1a23", "#262633", "#3a3a4a", "#55556a"] },
-      "text": { "role": "neutral", "displayName": "Body Text", "canonical": "#d4d4dc", "tonalRamp": ["#0d0d12", "#3a3a44", "#5f5f6a", "#8f8f9d", "#b0b0bc", "#d4d4dc", "#e8e8ee", "#f7f7fa"] }
+      "text": { "role": "neutral", "displayName": "Body Text", "canonical": "#d4d4dc", "tonalRamp": ["#0d0d12", "#3a3a44", "#5f5f6a", "#8f8f9d", "#b0b0bc", "#d4d4dc", "#e8e8ee", "#f7f7fa"] },
+      "traffic-red": { "role": "chrome", "displayName": "Signal Red", "canonical": "#ff5f57" },
+      "traffic-yellow": { "role": "chrome", "displayName": "Signal Amber", "canonical": "#febc2e" },
+      "traffic-green": { "role": "chrome", "displayName": "Signal Green", "canonical": "#28c840" },
+      "selection-text": { "role": "chrome", "displayName": "Selection Text", "canonical": "#f2f0ff" }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero headline only; accent em spans mark the pitch phrase." },

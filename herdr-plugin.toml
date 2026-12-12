@@ -26,11 +26,22 @@ id = "daily"
 title = "Daily Note"
 command = ["node", "bin/herdr-plugin-obsidian", "daily"]
 
+[[actions]]
+id = "switch-vault"
+title = "Switch Vault"
+command = ["node", "bin/herdr-plugin-obsidian", "switch-vault"]
+
 [[panes]]
 id = "daily"
 title = "Daily Note"
 placement = "overlay"
 command = ["node", "lib/pane-daily.mjs"]
+
+[[panes]]
+id = "vaults"
+title = "Vault Manager"
+placement = "overlay"
+command = ["node", "lib/pane-vaults.mjs"]
 
 [[panes]]
 id = "notes"

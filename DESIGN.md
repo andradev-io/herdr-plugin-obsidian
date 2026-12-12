@@ -4,7 +4,6 @@ description: Dark, monospace, terminal-native landing page for the Obsidian-in-h
 colors:
   bg: "#0d0d12"
   surface: "#14141b"
-  surface-2: "#1a1a23"
   border: "#262633"
   text: "#d4d4dc"
   muted: "#8f8f9d"
@@ -12,6 +11,10 @@ colors:
   accent-hover: "#b49aff"
   accent-soft: "rgba(157, 124, 255, 0.12)"
   term-bg: "#0a0a0f"
+  traffic-red: "#ff5f57"
+  traffic-yellow: "#febc2e"
+  traffic-green: "#28c840"
+  selection-text: "#f2f0ff"
 typography:
   display:
     fontFamily: "ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace"
@@ -36,7 +39,23 @@ typography:
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0.14em"
+  small:
+    fontFamily: "ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.6
+  button:
+    fontFamily: "ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.65
+  chrome:
+    fontFamily: "ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: 1.4
 rounded:
+  xs: "4px"
   sm: "8px"
   md: "10px"
 spacing:
@@ -71,7 +90,7 @@ The page is an extension of the product it sells: a TUI plugin. It is dark-first
 
 **Key Characteristics:**
 - Monospace is semantic, not costume — the product lives in a terminal (code/data context per the design system).
-- Flat surfaces, 1px borders (#262633), two surface steps above the page background.
+- Flat surfaces, 1px borders (#262633), one surface step above the page background.
 - One accent, used sparingly: ≤10% of any viewport.
 - Generous vertical rhythm: 72px section padding, 36px+ before grids.
 
@@ -84,12 +103,15 @@ One violet accent over a near-black neutral ramp; all values are shipped CSS cus
 
 ### Neutral
 - **Void** (#0d0d12): page background.
-- **Surface** (#14141b): cards, nav bar, terminal title bars.
-- **Surface Raised** (#1a1a23): reserved second step (currently unused — do not introduce a third).
+- **Surface** (#14141b): cards, nav bar, terminal title bars, kbd keys.
 - **Hairline** (#262633): every border on the page; also the inactive traffic-light dot.
 - **Body Text** (#d4d4dc): primary copy, ~13:1 on Void.
 - **Muted Text** (#8f8f9d): secondary copy, captions, table descriptors (~6.5:1 on Void — passes AA at body size).
 - **Terminal Black** (#0a0a0f): code blocks and screenshot frames, one step darker than the page so they read as recessed.
+
+### Terminal chrome
+- **Signal Red** (#ff5f57), **Signal Amber** (#febc2e), **Signal Green** (#28c840): the three window dots on terminal frames only, never UI status colors.
+- **Selection Tint** (#f2f0ff text on a 35% violet field): ::selection only.
 
 ### Named Rules
 **The One Voice Rule.** The violet accent appears only on interactive elements and the few words that carry the pitch. If a section needs accent for structure, the structure is wrong.
@@ -105,6 +127,9 @@ One violet accent over a near-black neutral ramp; all values are shipped CSS cus
 - **Headline** (700, 24px, -0.01em): section headings; accent `<em>` spans allowed.
 - **Body** (400, 15px, 1.65): copy, constrained to ~640px measures.
 - **Label** (500, 12px, 0.14em tracking, uppercase): footer meta only (inferred role; the shipped `.eyebrow` pattern is retired by polish — do not reintroduce kickers).
+- **Small** (400, 13.5px, 1.6): card body, table cells, figcaptions (12.5px captions variant).
+- **Button** (600, 14px, 1.65): CTA labels.
+- **Chrome** (500, 11px): terminal-frame title bar text only.
 
 ### Named Rules
 **The Weight-Only Rule.** Hierarchy comes from weight and size steps alone. No all-caps headings, no letter-spaced display text.
@@ -122,7 +147,7 @@ No shadows anywhere. Depth is three flat steps: Void (page) → Surface (compone
 
 ## Shapes
 
-Consistent 10px radius on large containers (cards, shots, terminal frames), 8px on controls (buttons, code blocks). No pill radii; no clipped corners.
+Consistent 10px radius on large containers (cards, shots, terminal frames), 8px on controls (buttons, code blocks). Keyboard keys in keymaps use 4px (kbd). No pill radii; no clipped corners.
 
 ## Components
 

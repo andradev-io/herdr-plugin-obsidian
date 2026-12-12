@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>herdr-plugin-obsidian</title>
+<title>herdr-plugin-obsidian · Obsidian in the herdr terminal</title>
 <meta name="description" content="Browse, search, write and preview Obsidian notes from inside the herdr terminal.">
+<meta property="og:title" content="herdr-plugin-obsidian · Obsidian in the herdr terminal">
+<meta property="og:description" content="A notes browser with live markdown preview, daily notes and vault search, inside the herdr TUI.">
+<meta property="og:image" content="screenshots/07-notes-browser.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2314141b'/%3E%3Cpath d='M5 4l4 4-4 4' stroke='%239d7cff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <style>
 :root {
   --bg: #0d0d12;
   --surface: #14141b;
-  --surface-2: #1a1a23;
   --border: #262633;
   --text: #d4d4dc;
   --muted: #8f8f9d;
@@ -31,7 +35,7 @@ body {
 a { color: var(--accent); text-decoration: none; transition: color 0.15s var(--ease); }
 a:hover { text-decoration: underline; }
 ::selection { background: rgba(157, 124, 255, 0.35); color: #f2f0ff; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 * { scrollbar-width: thin; scrollbar-color: #3a3a4a transparent; }
 *::-webkit-scrollbar { width: 10px; height: 10px; }
 *::-webkit-scrollbar-thumb { background: #3a3a4a; border-radius: 5px; }
@@ -59,7 +63,7 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
 
 /* layout */
 .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-section { padding: 72px 0; }
+section { padding: 72px 0; scroll-margin-top: 64px; }
 h1 {
   font-size: clamp(30px, 5vw, 46px);
   line-height: 1.15;
@@ -75,6 +79,16 @@ h2 {
 }
 h2 em, h1 em { font-style: normal; color: var(--accent); }
 .gap { margin-top: 56px; }
+kbd {
+  font-family: var(--mono); font-size: 12px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 4px; padding: 1px 6px; white-space: nowrap;
+}
+.keymap { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.keymap b { color: var(--accent); font-weight: 600; margin-right: 6px; }
+.group-label { margin: 44px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.group-label + .shots { margin-top: 20px; }
+.install-note { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
 .sub { color: var(--muted); max-width: 640px; }
 
 /* hero */
@@ -190,7 +204,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 @media (max-width: 760px) {
   .grid-2, .shots { grid-template-columns: 1fr; }
-  nav .links a:not(:last-child) { display: none; }
+  nav .links a:nth-child(-n+2) { display: none; }
   section { padding: 52px 0; }
 }
 </style>
@@ -210,7 +224,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <header class="hero">
   <div class="wrap">
     <h1>Your Obsidian vault, <em>one keystroke away</em> in the terminal.</h1>
-    <p class="sub">Browse, search, write and preview your notes from inside <a href="https://herdr.dev/tui/">herdr</a> — a notes
+    <p class="sub">Browse, search, write and preview your notes from inside <a href="https://herdr.dev/tui/">herdr</a>: a notes
     browser with rendered markdown, daily notes, and the official <code>obsidian</code> CLI when the app is
     running (plain markdown I/O when it isn't).</p>
     <div class="cta-row">
@@ -225,6 +239,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </div>
 </header>
 
+<main>
 <section id="features">
   <div class="wrap">
     <h2>Notes without <em>leaving the flow</em></h2>
@@ -233,7 +248,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="grid-2">
       <div class="card">
         <h3>CLI-first, filesystem-fallback</h3>
-        <p>When Obsidian is open the plugin drives the official CLI — search, open, create. When it
+        <p>When Obsidian is open the plugin drives the official CLI (search, open, create). When it
         isn't, the same commands work over plain markdown files with ripgrep and your $EDITOR.</p>
       </div>
       <div class="card">
@@ -243,13 +258,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       </div>
       <div class="card">
         <h3>Notes browser — Obsidian in the terminal</h3>
-        <p>A full pane with the note list on the left and rendered markdown on the right. Vim-style
-        navigation — <code>j/k</code> move, <code>gg</code>/<code>G</code> ends, <code>h</code> back,
-        <code>l</code> open — filter with <code>/</code>, press <code>i</code> for a split editor:
-        raw markdown left, rendered preview right, re-rendered on every keystroke.
-        <code>Esc</code> flips to normal mode: <code>u</code> undo, <code>Ctrl+r</code> redo,
-        <code>x</code> delete, <code>hjkl</code> move. <code>e</code>
-        still hands off to <code>$EDITOR</code>, and external edits show up live.</p>
+        <p>A full pane: note list on the left, rendered markdown on the right, and a split editor
+        (raw markdown left, live preview right) that re-renders on every keystroke. Vim-style
+        throughout, and external edits show up live.</p>
+        <p class="keymap"><b>Browse</b> <kbd>j</kbd><kbd>k</kbd> move · <kbd>gg</kbd>/<kbd>G</kbd> ends · <kbd>/</kbd> filter · <kbd>h</kbd> back · <kbd>l</kbd> open</p>
+        <p class="keymap"><b>Edit</b> <kbd>i</kbd> insert · <kbd>Esc</kbd> normal · <kbd>u</kbd> undo · <kbd>Ctrl+r</kbd> redo · <kbd>x</kbd> delete · <kbd>e</kbd> $EDITOR</p>
       </div>
       <div class="card">
         <h3>Sensible vault resolution</h3>
@@ -264,47 +277,52 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <h2>Captured in a <em>real container</em></h2>
     <p class="sub">Every shot below comes from an automated Docker run: Debian + herdr + the plugin,
-    driven over tmux. Reproduce it with <code>demo/Dockerfile</code> in the repo.</p>
+    driven over tmux. Reproduce it with <code>demo/Dockerfile</code> in the repo.
+    Captured 2026-12-07 with herdr 0.9.5; the manifest requires herdr 0.7.0+.</p>
+    <h3 class="group-label">Setup</h3>
     <div class="shots">
       <figure class="shot">
         <img src="screenshots/01-plugin-link.png" alt="herdr plugin link registering the plugin" loading="lazy">
-        <figcaption><b>Register</b> — herdr validates the manifest and links the plugin.</figcaption>
+        <figcaption><b>Register:</b> herdr validates the manifest and links the plugin.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/02-plugin-list.png" alt="herdr plugin list showing the obsidian plugin enabled" loading="lazy">
-        <figcaption><b>Enabled</b> — plugin listed with its config directory.</figcaption>
+        <figcaption><b>Enabled:</b> plugin listed with its config directory.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/03-herdr-tui.png" alt="the herdr terminal UI" loading="lazy">
-        <figcaption><b>The host</b> — herdr's terminal workspace UI.</figcaption>
+        <figcaption><b>The host:</b> herdr's terminal workspace UI.</figcaption>
       </figure>
+    </div>
+    <h3 class="group-label">Working with notes</h3>
+    <div class="shots">
       <figure class="shot">
         <img src="screenshots/04-search.png" alt="searching the vault with ripgrep fallback" loading="lazy">
-        <figcaption><b>search</b> — falls back to file search when Obsidian is closed.</figcaption>
+        <figcaption><b>search:</b> falls back to rg/grep when Obsidian is closed.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/05-create.png" alt="creating a note with a frontmatter stub" loading="lazy">
-        <figcaption><b>create</b> — writes a YAML frontmatter stub and opens it.</figcaption>
+        <figcaption><b>create:</b> writes a YAML frontmatter stub and opens it.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/06-daily-action.png" alt="invoking the daily note action through herdr" loading="lazy">
-        <figcaption><b>daily</b> — invoked through herdr's action API.</figcaption>
+        <figcaption><b>daily:</b> invoked through herdr's action API.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/07-notes-browser.png" alt="the notes browser pane: note list on the left, rendered markdown preview on the right" loading="lazy">
-        <figcaption><b>Notes browser</b> — list left, rendered markdown right, live refresh.</figcaption>
+        <figcaption><b>Notes browser:</b> list left, rendered markdown right, live refresh.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/08-editor.png" alt="split editor: raw markdown left, rendered preview right" loading="lazy">
-        <figcaption><b>Write mode</b> — split editor: raw markdown left, preview re-rendered on every keystroke.</figcaption>
+        <figcaption><b>Write mode:</b> split editor, raw markdown left, preview re-rendered on every keystroke.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/09-daily-pane.png" alt="the daily note pane opened inside herdr" loading="lazy">
-        <figcaption><b>Daily pane</b> — today's note opened inside herdr's UI.</figcaption>
+        <figcaption><b>Daily pane:</b> today's note opened inside herdr's UI.</figcaption>
       </figure>
       <figure class="shot">
         <img src="screenshots/10-pane-open.png" alt="herdr plugin pane open returning the pane handle" loading="lazy">
-        <figcaption><b>Wired in</b> — pane open returns a real herdr pane handle.</figcaption>
+        <figcaption><b>Wired in:</b> pane open returns a real herdr pane handle.</figcaption>
       </figure>
     </div>
   </div>
@@ -318,6 +336,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <span class="c"># or, while hacking on it locally</span>
 <span class="p">herdr</span> plugin link /path/to/herdr-plugin-obsidian</pre>
+    <p class="install-note">Works with or without the Obsidian app running: with it, commands drive the official <code>obsidian</code> CLI; without it, plain markdown I/O takes over (rg, $EDITOR).</p>
+    <p class="install-note">Full docs live in the repo <a href="https://github.com/andradev-io/herdr-plugin-obsidian#readme">README</a>.</p>
 
     <h2 class="gap">Bind <em>keys</em></h2>
     <p class="sub">Keybindings are host config, not manifest. Add entries to your herdr config:</p>
@@ -341,8 +361,13 @@ description = "search notes"</pre>
     obsidian.vault &lt;path&gt;</code> → scan for <code>.obsidian/</code> under Documents, Notes, Obsidian or home.
     Daily notes land at <code>&lt;vault&gt;/Daily/&lt;YYYY&gt;/&lt;YYYY-MM-DD&gt;.md</code>
     (override with <code>OBSIDIAN_DAILY_FORMAT</code>).</p>
+    <pre><span class="c"># when nothing resolves, every command fails loudly instead of guessing (exit 2):</span>
+error: could not resolve Obsidian vault.
+Set OBSIDIAN_VAULT_PATH, run `herdr config set obsidian.vault &lt;path&gt;`,
+or place a .obsidian/ directory under ~/Documents, ~/Notes, ~/Obsidian or $HOME.</pre>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">

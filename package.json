@@ -1,11 +1,10 @@
 {
   "name": "herdr-plugin-obsidian",
   "version": "0.1.0",
+  "description": "Search, open, create and daily-note Obsidian vaults from inside the herdr TUI.",
   "type": "module",
+  "license": "MIT",
   "bin": {
-    "herdr-plugin-obsidian": "./bin/herdr-plugin-obsidian"
-  },
-  "scripts": {
-    "start": "node bin/herdr-plugin-obsidian"
+    "herdr-plugin-obsidian": "bin/herdr-plugin-obsidian"
   }
 }

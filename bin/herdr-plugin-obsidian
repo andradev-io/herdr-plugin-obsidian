@@ -4,6 +4,8 @@ import { search } from "../lib/commands/search.mjs";
 import { open } from "../lib/commands/open.mjs";
 import { create } from "../lib/commands/create.mjs";
 import { daily } from "../lib/commands/daily.mjs";
+import { switchVault } from "../lib/commands/switch-vault.mjs";
+import { spawnSync } from "node:child_process";
 
 const [command, ...rest] = process.argv.slice(2);
 const argument = rest.join(" ");
@@ -21,7 +23,13 @@ switch (command) {
   case "daily":
     daily();
     break;
+  case "switch-vault":
+    switchVault(argument || null);
+    break;
+  case "vaults":
+    spawnSync("herdr", ["plugin", "pane", "open", "--plugin", "andradev-io.obsidian", "--entrypoint", "vaults"], { stdio: "inherit" });
+    break;
   default:
-    console.log("usage: herdr-plugin-obsidian <search|open|create|daily> [argument]");
+    console.log("usage: herdr-plugin-obsidian <search|open|create|daily|switch-vault|vaults> [argument]");
     process.exit(command ? 1 : 0);
 }
